@@ -1,0 +1,27 @@
+<section class="hero-section">
+  <div class="hero-container">
+    <div class="hero-content">
+      <h1 class="hero-title">Shopping And<br>Department Store.</h1>
+      <p class="hero-subtitle">
+        Shopping is a bit of a relaxing hobby for me, which
+        is sometimes troubling for the bank balance.
+      </p>
+      <button class="hero-btn">Learn More</button>
+    </div>
+    <div class="hero-image">
+      <img src="../../assets/home-page/home-banner.png" alt="Shopping items collage" />
+    </div>
+  </div>
+</section>
+
+<section class="categories-section">
+  <div class="categories-container">
+    <h2 class="categories-title">Shop Our Top Categories</h2>
+    <div class="categories-grid">
+      <div class="category-card" *ngFor="let category of categories" (click)="navigateToCategory(category.name)">
+        <span class="category-label">{{ category.name }}</span>
+        <img [src]="category.image" [alt]="category.name" class="category-image" />
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,53 @@
+<nav class="navbar">
+  <div class="navbar-container">
+    <!-- Logo -->
+    <div class="navbar-logo" (click)="navigateToHome()">
+      <span class="logo-icon"><img src="../assets/navbar/company-logo.png" alt="company-logo"></span>
+      <span class="logo-text">MyShoppy</span>
+    </div>
+
+    <!-- Desktop Navigation -->
+    <div class="navbar-center">
+      <div class="categories-dropdown" *ngIf="!isHomePage">
+        <button class="categories-btn" (click)="toggleCategories()">
+          Categories
+          <span class="dropdown-arrow" [class.open]="isCategoriesOpen">▼</span>
+        </button>
+        <div class="dropdown-menu" *ngIf="isCategoriesOpen">
+          <a *ngFor="let category of categories" class="dropdown-item" (click)="navigateToCategory(category)">
+            {{ category }}
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cart Icon -->
+    <div class="navbar-right">
+      <button class="cart-btn" (click)="navigateToCart()">
+        <span class="cart-icon"><img src="../assets/navbar/cart-icon.svg" alt="cart-icon"></span>
+        <span class="cart-label">Cart</span>
+        <span class="cart-badge" *ngIf="cartItemCount > 0">{{ cartItemCount }}</span>
+      </button>
+    </div>
+
+    <!-- Mobile Hamburger -->
+    <button class="hamburger" (click)="toggleMobileMenu()" [class.active]="isMobileMenuOpen">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" *ngIf="isMobileMenuOpen">
+    <a class="mobile-link" (click)="navigateToHome()">Home</a>
+    <div class="mobile-categories-label">Categories</div>
+    <a *ngFor="let category of categories" class="mobile-link mobile-category" (click)="navigateToCategory(category)">
+      {{ category }}
+    </a>
+    <a class="mobile-link" (click)="navigateToCart()">
+      Cart
+      <span class="cart-badge mobile-badge" *ngIf="cartItemCount > 0">{{ cartItemCount }}</span>
+    </a>
+  </div>
+</nav>

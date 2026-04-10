@@ -1,0 +1,78 @@
+<!-- Search Bar -->
+<div class="search-bar-container">
+  <div class="search-bar">
+    <span class="search-icon">🔍</span>
+    <input type="text" class="search-input" placeholder="Search" [(ngModel)]="searchQuery" (input)="onSearchChange()" />
+  </div>
+</div>
+
+<!-- Promotional Banner -->
+<section class="promo-banner">
+  <div class="promo-container">
+    <div class="promo-content">
+      <h2 class="promo-title">{{ getBannerTitle() }}<br>{{ getBannerSubtitle() }}</h2>
+      <button class="promo-btn">Buy Now</button>
+    </div>
+    <div class="promo-image">
+      <img [src]="getBannerImage()" [alt]="category + ' banner'" />
+    </div>
+  </div>
+</section>
+
+<!-- Products Section -->
+<section class="products-section">
+  <div class="products-container">
+    <!-- Header with title and sort -->
+    <div class="products-header">
+      <h2 class="products-title">{{ getSectionTitle() }}</h2>
+      <div class="sort-dropdown">
+        <label for="sortBy">Sort by</label>
+        <select id="sortBy" [(ngModel)]="sortOption" (change)="onSortChange()">
+          <option value="default">Default</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="rating">Rating</option>
+          <option value="name">Name</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="product-grid">
+      <div class="product-card" *ngFor="let product of filteredProducts">
+        <!-- Product Image -->
+        <div class="product-image" (click)="navigateToProduct(product.id)">
+          <img [src]="product.image" [alt]="product.name" />
+        </div>
+
+        <!-- Product Info -->
+        <div class="product-info">
+          <div class="product-name-price">
+            <h3 class="product-name" (click)="navigateToProduct(product.id)">{{ product.name }}</h3>
+            <span class="product-price">${{ product.price.toFixed(2) }}</span>
+          </div>
+
+          <!-- Rating -->
+          <div class="product-rating">
+            <div class="stars">
+              <span *ngFor="let star of getStars(product.rating)" class="star" [ngClass]="{
+                  'star-full': star === 'full',
+                  'star-half': star === 'half',
+                  'star-empty': star === 'empty'
+                }">★</span>
+            </div>
+            <span class="review-count">({{ product.reviewCount }})</span>
+          </div>
+
+          <!-- Add to Cart -->
+          <button class="add-to-cart-btn" (click)="addToCart(product)">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state" *ngIf="filteredProducts.length === 0">
+      <p>No products found.</p>
+    </div>
+  </div>
+</section>

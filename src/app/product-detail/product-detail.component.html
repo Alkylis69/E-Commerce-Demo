@@ -1,0 +1,33 @@
+<div class="product-detail-container" *ngIf="product">
+
+  <!-- Left: Product Image -->
+  <div class="product-image-section">
+    <img [src]="product.image" [alt]="product.name" class="product-img" />
+  </div>
+
+  <!-- Right: Product Info -->
+  <div class="product-info-section">
+    <h1 class="product-name">{{ product.name }}</h1>
+    <p class="product-price">${{ product.price.toFixed(2) }}</p>
+
+    <!-- Quantity & Stock -->
+    <div class="quantity-stock-row">
+      <div class="quantity-selector">
+        <button class="qty-btn" (click)="decreaseQuantity()">−</button>
+        <span class="qty-value">{{ quantity }}</span>
+        <button class="qty-btn" (click)="increaseQuantity()">+</button>
+      </div>
+      <span class="stock-count" *ngIf="product.stock">{{ product.stock }} items in stock</span>
+    </div>
+
+    <!-- Add to Cart -->
+    <button class="add-to-cart-btn" (click)="addToCart()">Add to Cart</button>
+
+    <!-- Rating -->
+    <p class="product-rating">⭐ {{ product.rating.toFixed(1) }}</p>
+
+    <!-- Description -->
+    <p class="product-description">{{ product.description }}</p>
+  </div>
+
+</div>

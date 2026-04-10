@@ -1,0 +1,266 @@
+.navbar {
+  background-color: #ffffff;
+  border-bottom: 1px solid #e0e0e0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+}
+
+.navbar-container {
+  margin: 0 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+}
+
+/* ===== Logo ===== */
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.logo-icon {
+  height: 40px;
+}
+
+.logo-icon img {
+  height: 100%;
+}
+
+.logo-text {
+  font-size: 22px;
+  font-weight: 700;
+  color: #2d2d2d;
+}
+
+/* ===== Center - Categories ===== */
+.navbar-center {
+  display: flex;
+  align-items: center;
+}
+
+.categories-dropdown {
+  position: relative;
+}
+
+.categories-btn {
+  background: none;
+  border: none;
+  font-size: 15px;
+  font-weight: 500;
+  color: #2d2d2d;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: background-color 0.2s;
+}
+
+.categories-btn:hover {
+  background-color: #f5f5f5;
+}
+
+.dropdown-arrow {
+  font-size: 12px;
+  transition: transform 0.2s;
+}
+
+.dropdown-arrow.open {
+  transform: rotate(180deg);
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  min-width: 180px;
+  padding: 8px 0;
+  z-index: 100;
+}
+
+.dropdown-item {
+  display: block;
+  padding: 10px 16px;
+  color: #2d2d2d;
+  text-decoration: none;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.dropdown-item:hover {
+  background-color: #f0f7f0;
+  color: #2e7d32;
+}
+
+/* ===== Right - Cart ===== */
+.navbar-right {
+  display: flex;
+  align-items: center;
+}
+
+.cart-btn {
+  background: none;
+  border: none;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 6px;
+  position: relative;
+  font-weight: 500;
+  color: #2d2d2d;
+  transition: background-color 0.5s;
+  width: fit-content;
+  height: 60px;
+}
+
+.cart-btn:hover {
+  background-color: #f5f5f5;
+}
+
+.cart-icon {
+  height: 100%;
+}
+
+.cart-icon img {
+  height: 90px;
+}
+
+.cart-label {
+  font-size: 15px;
+}
+
+.cart-badge {
+  background-color: #2e7d32;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: 6px;
+  right: -2px;
+}
+
+/* ===== Hamburger (Mobile) ===== */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+  z-index: 10;
+  background: none;
+  border: none;
+}
+
+.hamburger .bar {
+  display: block;
+  width: 28px;
+  height: 3px;
+  background-color: #2d2d2d;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.hamburger.active .bar:nth-child(1) {
+  transform: rotate(45deg) translateY(10.5px);
+}
+
+.hamburger.active .bar:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active .bar:nth-child(3) {
+  transform: rotate(-45deg) translateY(-10.5px);
+}
+
+/* ===== Mobile Menu ===== */
+.mobile-menu {
+  display: none;
+  flex-direction: column;
+  background: #ffffff;
+  border-top: 1px solid #e0e0e0;
+  padding: 12px 20px;
+}
+
+.mobile-link {
+  padding: 12px 0;
+  font-size: 15px;
+  color: #2d2d2d;
+  text-decoration: none;
+  cursor: pointer;
+  border-bottom: 1px solid #f0f0f0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mobile-link:hover {
+  color: #2e7d32;
+}
+
+.mobile-categories-label {
+  padding: 12px 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.mobile-category {
+  padding-left: 16px;
+  font-size: 14px;
+}
+
+.mobile-badge {
+  position: static;
+  margin-left: 4px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .navbar-center {
+    display: none;
+  }
+
+  .navbar-right {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .mobile-menu {
+    display: flex;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo-text {
+    font-size: 18px;
+  }
+
+  .navbar-container {
+    padding: 10px 16px;
+  }
+}
